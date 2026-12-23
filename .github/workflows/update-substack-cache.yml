@@ -2,9 +2,6 @@ name: Update Substack cache
 
 on:
   workflow_dispatch:
-  schedule:
-    # Runs at 09:00 UTC every day
-    - cron: '0 9 * * *'
 
 permissions:
   contents: write
