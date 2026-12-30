@@ -21,6 +21,7 @@ This is a Vite + React single-page app for a personal portfolio and writing/blog
 
 Current site direction:
 
+- The portfolio complements the résumé and guides visitors to it. Keep detailed accomplishments in the résumé. UI reviews should focus on visual design and interaction without assuming a project showcase or a technical-only writing archive.
 - Home route renders hero copy plus a concise expandable experience list.
 - The layout still renders header, route outlet, and footer.
 - The public writing route is `/writing`; legacy `/blog` URLs redirect to `/writing`.
