@@ -3,15 +3,28 @@
   width: 100%;
   align-items: center;
   justify-content: center;
-  color: var(--muted-light);
+  color: var(--violet);
   font-family: var(--font-family);
   font-size: 0.8rem;
-  letter-spacing: 0.35rem;
   line-height: 1;
-  opacity: 0.65;
   pointer-events: none;
   -webkit-user-select: none;
   user-select: none;
+}
+
+.section-divider > span {
+  display: inline-flex;
+  gap: 0.9375rem;
+}
+
+.section-divider > span::before {
+  content: '✦';
+  color: var(--blue);
+}
+
+.section-divider > span::after {
+  content: '✦';
+  color: var(--pink);
 }
 
 .home-section-divider {

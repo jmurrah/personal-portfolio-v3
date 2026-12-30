@@ -118,7 +118,7 @@ const createArticleDivider = (doc: Document) => {
   divider.classList.add('section-divider', 'article-section-divider');
   divider.setAttribute('role', 'separator');
   ornament.setAttribute('aria-hidden', 'true');
-  ornament.textContent = '✦ ✦ ✦';
+  ornament.textContent = '✦';
   divider.appendChild(ornament);
   return divider;
 };

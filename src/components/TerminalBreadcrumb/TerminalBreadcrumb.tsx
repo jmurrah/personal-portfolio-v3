@@ -1,4 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
+import { getCachedBlogPosts } from '@/components/Blog/feedService';
+import { getPostSlug } from '@/components/Blog/postRouting';
 import './TerminalBreadcrumb.css';
 
 const MAX_SEGMENTS = 4;
@@ -6,8 +8,10 @@ const MAX_SEGMENTS = 4;
 const getSegments = (pathname: string) =>
   pathname.split('/').filter(Boolean).slice(0, MAX_SEGMENTS);
 
-const SEGMENT_LABELS: Record<string, string> = {
-  writing: 'Writing',
+const ARTICLE_LABELS: Record<string, string> = {
+  'A Practical Guide to Building Efficient Websites': 'Efficient Websites',
+  "I Got my Bachelor's Degree!": 'Graduation',
+  'Your Environment Changes EVERYTHING': 'Environment',
 };
 
 const capitalizeFirstLetter = (value: string) =>
@@ -15,10 +19,12 @@ const capitalizeFirstLetter = (value: string) =>
 
 const getSegmentLabel = (segment: string, index: number, segments: string[]) => {
   if (segments[0] === 'writing' && index > 0) {
-    return segment;
+    const post = getCachedBlogPosts().find((item) => getPostSlug(item) === segment);
+    if (!post) return segment;
+    return ARTICLE_LABELS[post.title] ?? post.title;
   }
 
-  return SEGMENT_LABELS[segment] ?? capitalizeFirstLetter(segment);
+  return capitalizeFirstLetter(segment);
 };
 
 export default function TerminalBreadcrumb() {
@@ -55,7 +61,7 @@ export default function TerminalBreadcrumb() {
             to="/"
             onClick={handleHomeClick}
           >
-            ~<span className="terminal-breadcrumb__home-slash">/</span>
+            ~<span className="terminal-breadcrumb__slash">/</span>
           </Link>
         </li>
         {segments.map((segment, index) => {
@@ -78,7 +84,8 @@ export default function TerminalBreadcrumb() {
                   }
                 }}
               >
-                {getSegmentLabel(segment, index, segments)}/
+                {getSegmentLabel(segment, index, segments)}
+                {!isLast && <span className="terminal-breadcrumb__slash">/</span>}
               </Link>
             </li>
           );

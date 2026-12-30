@@ -39,7 +39,7 @@
   flex: none;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--border-strong);
+  background: color-mix(in srgb, currentColor 34%, var(--bg));
   transition:
     width 150ms ease,
     background-color 150ms ease;
@@ -50,7 +50,7 @@
   inset: 0 auto 0 0;
   width: var(--section-rail-progress);
   border-radius: inherit;
-  background: var(--blue);
+  background-color: currentColor;
 }
 
 .section-rail-label {
@@ -60,7 +60,7 @@
   z-index: 1;
   padding: 3px 5px;
   background: var(--bg);
-  color: var(--muted);
+  color: var(--blue-hover);
   font-family: var(--font-family);
   font-size: 12px;
   font-weight: 500;
@@ -75,7 +75,18 @@
 .section-rail-link:hover .section-rail-marker,
 .section-rail-link:focus-visible .section-rail-marker {
   width: calc(40px - var(--section-rail-indent));
-  background: var(--muted);
+  background: currentColor;
+}
+
+@media (forced-colors: active) {
+  .section-rail-marker {
+    background: GrayText;
+    forced-color-adjust: none;
+  }
+
+  .section-rail-fill {
+    background: Highlight;
+  }
 }
 
 .section-rail-link:hover .section-rail-label,

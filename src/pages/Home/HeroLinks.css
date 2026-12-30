@@ -28,4 +28,10 @@
 .hero-links .hero-link::after {
   content: '';
   align-self: center;
+  background-color: var(--muted-light);
+  transition: background-color var(--link-transition-duration) var(--link-transition-easing);
+}
+
+.hero-links .hero-link:is(:hover, :focus-visible)::after {
+  background-color: var(--blue-hover);
 }

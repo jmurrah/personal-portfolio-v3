@@ -49,8 +49,9 @@
   text-decoration: none;
 }
 
-.post-title-link {
+.post-title-link.link-underline {
   display: inline;
+  text-decoration-thickness: 0.09em;
 }
 
 @media (max-width: 767px) {
@@ -189,9 +190,20 @@
   margin: 0;
   padding: 1rem;
   border: 0;
-  border-left: 4px solid var(--blockquote-accent);
+  border-left: 4px solid var(--violet);
+  border-image: var(--spectrum-vertical) 1;
   background: var(--blockquote-bg);
   color: var(--text);
+}
+
+.post-content blockquote strong {
+  color: inherit;
+}
+
+@media (forced-colors: active) {
+  .post-content blockquote {
+    border-image: none;
+  }
 }
 
 .post-content code {

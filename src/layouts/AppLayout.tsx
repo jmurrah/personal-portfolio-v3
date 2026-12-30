@@ -99,7 +99,7 @@ export default function AppLayout() {
               <SvgIcon src={ICONS.menu} alt="" size="medium" style={{ width: 24, height: 24 }} />
               <span className="sr-only">Menu</span>
             </button>
-            <nav className="hidden items-center space-x-4 min-[680px]:flex">
+            <nav className="hidden shrink-0 items-center space-x-4 min-[680px]:flex">
               {mainNavItems.map((item) =>
                 item.external ? (
                   item.title === 'Resume' ? (
@@ -142,7 +142,7 @@ export default function AppLayout() {
                       closeSidebar();
                     }}
                   >
-                    {item.title}
+                    <span>{item.title}</span>
                   </Link>
                 ),
               )}
@@ -241,7 +241,7 @@ export default function AppLayout() {
                         closeSidebar();
                       }}
                     >
-                      {item.title}
+                      <span>{item.title}</span>
                     </Link>
                   )}
                 </li>
@@ -257,7 +257,7 @@ export default function AppLayout() {
         </div>
       </main>
 
-      <div className="w-full px-4 flex justify-center items-center mt-auto">
+      <div className="mt-auto w-full max-w-2xl px-8">
         <Footer />
       </div>
     </div>

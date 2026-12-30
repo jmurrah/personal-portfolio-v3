@@ -50,16 +50,15 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="mt-16 w-full max-w-2xl rounded-lg border border-[color:var(--border)] bg-[color:var(--surface)] px-5 py-4 text-sm text-[color:var(--muted)]">
+    <footer className="mt-12 border-t-2 border-[color:var(--blue)] pt-4 text-sm text-[color:var(--muted)] [border-image:var(--spectrum)_1] sm:mt-16">
       <div className="flex flex-col flex-wrap justify-between items-center gap-x-4 gap-y-2 min-[480px]:flex-row">
         <span className="whitespace-nowrap">© {year} Jacob Murrah</span>
-        <div className="flex flex-wrap gap-x-8 gap-y-4 sm:gap-x-4 justify-center items-center">
-          <div className="flex items-center gap-1.5 text-xs hidden sm:flex">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-4">
+          <div className="hidden items-center gap-1.5 text-xs tabular-nums sm:flex">
             <SvgIcon src={ICONS.clock} alt="Clock" size="3xsmall" color="var(--muted-light)" />
             <span className="text-[var(--muted-light)]">{time}</span>
             <span className="text-[color:var(--muted-light)]">{TIME_ZONE_NAME}</span>
           </div>
-          <span className="hidden h-4 w-px bg-[color:var(--border)] sm:inline-block" />
           <div className="flex items-center gap-3">
             {SOCIAL_LINKS.map((link) => (
               <SvgIcon

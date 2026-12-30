@@ -124,6 +124,21 @@
   z-index: 100;
 }
 
+body:has(> .post-image-lightbox:not(.post-image-lightbox--closing)) :is(.site-header, .site-header > div) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Restore the surface before the labels so scrolled text stays behind navigation. */
+  body:has(> .post-image-lightbox) .site-header {
+    transition: opacity 180ms ease-out;
+  }
+
+  body:has(> .post-image-lightbox) .site-header > div {
+    transition: opacity 180ms ease-in;
+  }
+}
+
 .post-image-lightbox__backdrop {
   position: absolute;
   inset: 0;

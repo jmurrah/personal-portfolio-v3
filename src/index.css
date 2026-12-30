@@ -193,11 +193,17 @@ a {
 
 .nav-link-active {
   color: var(--blue-hover) !important;
-  text-decoration-line: underline;
-  text-decoration-color: var(--blue);
-  text-decoration-thickness: 0.12em;
-  text-underline-offset: 0.18em;
-  text-decoration-skip-ink: auto;
+}
+
+.nav-link-active > span {
+  padding-bottom: 0.125em;
+  background: var(--spectrum) left bottom / 100% 0.12em no-repeat;
+}
+
+@media (forced-colors: active) {
+  .nav-link-active {
+    text-decoration: underline;
+  }
 }
 
 .nav-control {

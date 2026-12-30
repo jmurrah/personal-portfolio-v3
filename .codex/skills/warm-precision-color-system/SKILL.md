@@ -5,7 +5,7 @@ description: Color usage system for Jacob Murrah's personal portfolio. Use when 
 
 # Warm Precision Color System
 
-Reduce the interface to neutral graphite/paper, off-white/dark text, and one muted-blue interaction family. Let photography provide warmth. The only non-blue UI hue is the scoped orange content accent.
+Use Stripe white and navy with an Angular-inspired blue, violet, and pink accent scale. Keep the sunset untinted.
 
 ## Source Of Truth
 
@@ -29,8 +29,11 @@ Canonical tokens:
 --blue-hover;
 --blue-border;
 
-/* Scoped content exceptions */
---blockquote-accent;
+/* Shared accents */
+--violet;
+--pink;
+--spectrum;
+--spectrum-vertical;
 --blockquote-bg;
 --image-corner-accent;
 
@@ -45,7 +48,7 @@ Do not add compatibility aliases, colored soft-surface tokens, generic orange to
 
 - Light is the default `:root` theme.
 - The optional dark alternate is `:root[data-theme='dark']`.
-- Both themes use only different lightness values of their neutral family plus the same muted-blue interaction concept.
+- Use lighter accents on graphite in the dark alternate. Derive gradients from the theme tokens.
 - Large and small UI surfaces remain neutral: `--bg`, `--surface`, or `--surface-muted`.
 - Never use colored card, code, badge, or hover surfaces. Article blockquotes are the only colored-surface exception.
 
@@ -55,9 +58,11 @@ Do not add compatibility aliases, colored soft-surface tokens, generic orange to
 - Resting link underlines use dotted `--text` decoration.
 - Hover/focus states keep the dotted underline and transition both label and decoration to `--blue-hover`.
 - Home hero icon-label links use the shared dotted underline on labels; their labels and arrows turn `--blue-hover` on hover/focus. Supplied brand marks retain their colors.
-- Active top navigation and mobile drawer navigation use `--blue-hover` text with a `--blue` underline.
-- Blue is otherwise limited to genuinely interactive elements, selected states, the breadcrumb cursor, and browser UI such as the scrollbar.
-- Non-interactive timeline markers and decoration stay neutral.
+- Active top navigation and mobile drawer navigation use `--blue-hover` text with a `--spectrum` underline fitted to the text.
+- Keep hover text solid blue. Use violet for focus outlines and image corners.
+- Use the vertical gradient on the slim breadcrumb cursor. Each section rail marker receives one solid hue by position, with blue at the top, violet in the middle, and pink at the bottom. Reading progress fills each pale marker with its own color.
+- Home and article dividers use three solid marks, blue, violet, and pink in that order. Timeline markers remain neutral.
+- Use `--spectrum` on the flat footer’s 2px top rule. Keep the footer text and resting icons neutral.
 
 ## Text And Structure
 
@@ -67,27 +72,13 @@ Do not add compatibility aliases, colored soft-surface tokens, generic orange to
 - Structure: `--border` and `--border-strong`.
 - Literal code uses `--surface-muted`, `--text`, and `--border`.
 
-## Article Accent Exception
+## Article Blockquotes
 
-Article blockquotes/highlights use `--blockquote-accent` as their only border and light `--blockquote-bg` as their full background. Interactive content-image hover/focus may use the slightly brighter `--image-corner-accent` for small L-shaped corner marks only. Text stays neutral.
-
-```css
-blockquote {
-  background: var(--blockquote-bg);
-  border: 0;
-  border-left: 4px solid var(--blockquote-accent);
-  color: var(--text);
-}
-```
-
-Do not use these orange tokens anywhere else. The supplied Substack icon retains its original brand orange.
+Use a 6% blue-to-violet-to-pink gradient for `--blockquote-bg` with `--text` copy. Apply `--spectrum-vertical` to the single 4px left border. Keep other article surfaces neutral.
 
 ## Final Check
 
-- Exact UI colors exist only in `src/palette.css`; supplied brand marks retain their embedded colors.
-- No blue/green tinted surfaces exist; orange surfaces are limited to article blockquotes.
-- Resting links read as normal text first.
-- Blue communicates interaction only.
-- Green UI does not exist.
-- Orange appears only on article blockquote left borders/backgrounds, interactive content-image corner marks, and the supplied Substack brand mark.
-- Photography provides warmth and visual color.
+- All exact UI colors exist only in `src/palette.css`.
+- Resting links use neutral text and dotted underlines.
+- Limit gradients to active navigation underlines, the breadcrumb cursor, blockquotes, and the footer rule. Use separate solid colors for the rail and divider marks.
+- Preserve brand colors and the original photo.

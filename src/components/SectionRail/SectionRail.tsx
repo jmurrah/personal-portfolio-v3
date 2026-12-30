@@ -11,6 +11,14 @@ type SectionRailProps = {
   sections: SectionRailItem[];
 };
 
+function getMarkerColor(index: number, count: number) {
+  const position = index / Math.max(1, count - 1);
+  if (position <= 0.5) {
+    return `color-mix(in srgb, var(--blue), var(--violet) ${position * 200}%)`;
+  }
+  return `color-mix(in srgb, var(--violet), var(--pink) ${(position - 0.5) * 200}%)`;
+}
+
 export default function SectionRail({ sections }: SectionRailProps) {
   const [activeId, setActiveId] = useState(() => sections[0]?.id ?? '');
   const railRef = useRef<HTMLElement | null>(null);
@@ -118,7 +126,7 @@ export default function SectionRail({ sections }: SectionRailProps) {
 
   return (
     <nav ref={railRef} className="section-rail" aria-label="Page sections">
-      {sections.map((section) => (
+      {sections.map((section, index) => (
         <a
           key={section.id}
           className={`section-rail-link section-rail-link-depth-${section.depth ?? 0} ${activeId === section.id ? 'section-rail-link-active' : ''}`}
@@ -127,7 +135,11 @@ export default function SectionRail({ sections }: SectionRailProps) {
           aria-current={activeId === section.id ? 'location' : undefined}
           onClick={(event) => handleClick(event, section.id)}
         >
-          <span className="section-rail-marker" aria-hidden="true">
+          <span
+            className="section-rail-marker"
+            aria-hidden="true"
+            style={{ color: getMarkerColor(index, sections.length) }}
+          >
             <span className="section-rail-fill" />
           </span>
           <span className="section-rail-label" aria-hidden="true">
